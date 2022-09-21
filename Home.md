@@ -261,10 +261,11 @@ A member declared as **'local'** is accessible only to the methods of the same c
 ### Errors expected if we access local variable by child class
 
 **code snippet**:-
+```
  class parent;
-    bit [3:0] a,b;
-    local bit[5:0] c;
-    local int d = 5;
+  bit [3:0] a,b;
+  local bit[5:0] c;
+  local int d = 5;
 
   function int sum(bit[4:0]val1,val2);
     c = val1 + val2;
@@ -305,8 +306,9 @@ A member declared as **'local'** is accessible only to the methods of the same c
 
  endmodule:encap
 
-
+```
 **Output**:-  
 
 ![local_errors_new drawio](https://user-images.githubusercontent.com/110398433/191592232-6b14be7f-02b7-42e3-b23c-4e777a01aa45.png)
 
+          Fig-
