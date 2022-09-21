@@ -258,7 +258,7 @@ A member declared as **'local'** is accessible only to the methods of the same c
 
           Fig-
 
-### Errors expected if we access local variable by child class
+#### Errors expected if we access local variable by child class
 
 **code snippet**:-
 ```
@@ -312,3 +312,66 @@ A member declared as **'local'** is accessible only to the methods of the same c
 ![local_errors_new drawio](https://user-images.githubusercontent.com/110398433/191592232-6b14be7f-02b7-42e3-b23c-4e777a01aa45.png)
 
           Fig-
+
+### Protected
+
+Sometimes there will be necessity to access the members of parent class by the child class. This can be done by the keyword **'protected'**. By using **protected**, all the child classes will get the access to the base class members which are data protected.
+
+**code snippet**:-
+```
+ class parent;
+   bit [3:0] a,b;
+   protected bit[5:0] c;
+   protected int d = 5;
+
+   function int sum(bit[4:0]val1,val2);
+     c = val1 + val2;
+     return c;
+   endfunction:sum
+
+   function void display();
+     $display("sum = %0d",c);
+     $display("1.d = %0d",d);
+   endfunction:display
+
+ endclass:parent
+
+ class child extends parent;
+
+  function void disp();
+    $display("2.d = %0d",d);
+  endfunction
+
+ endclass:child
+
+
+ module prot();
+
+  parent p;
+  child c1;
+  int e;
+
+  initial begin
+    p = new();
+    c1 = new();
+    e = p.sum(1010,0101);
+    p.display();
+   // p.d = 10;
+    c1.disp();
+  end
+
+endmodule:prot
+```
+
+**Output**:-
+
+![protected_new](https://user-images.githubusercontent.com/110398433/191599857-a12d87b9-31d7-4a07-8290-0eea7f9a6e70.png)
+
+          Fig-
+
+### Public
+
+By default if we does not define any attributes with keywords **'local'** and **'protected'**, then by default it is **'public'**. It provides full access to all attributes and methods to child classes.
+
+**code snippet**:-
+ 
