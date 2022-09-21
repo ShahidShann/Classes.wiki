@@ -52,7 +52,7 @@ From the above fig-2, we can clearly see that all the instantiation steps are re
 
 ![inh_output_new-Page-3](https://user-images.githubusercontent.com/110398433/191522557-3901a30b-ec83-4259-ad18-e6239d51fb01.jpg)
 
-
+          Fig-
 
 ## Polymorphism
 Polymorphism allows to access the sub-class methods using super-class objects. Any subclass object can be assigned to super-class object. In polymorphism, same handle (or) metthods take different forms.
@@ -112,7 +112,7 @@ Polymorphism allows to access the sub-class methods using super-class objects. A
 
 ![poly-output new-Page-2](https://user-images.githubusercontent.com/110398433/191521797-4fdb4181-8566-4300-a7ca-34b78b984f7d.jpg)
 
-
+          Fig- 
 
 ## Abstract/Virtual class
 
@@ -153,7 +153,7 @@ Abstract class is a virtual class which cannot be instantiated directly in the p
 
 ![abstract-output new](https://user-images.githubusercontent.com/110398433/191521079-4943574c-7576-445f-b785-e7782ce52b8a.png)
 
-
+          Fig-
 ### Pure virtual method
 
 A **virtual** method inside an abstract class can be declared by keyword **'pure'** and is called **pure virtual** method. The class will automatically consider it as abstract class if any **pure virtual** method is used. It should be only added in the base class. In the base class we are not allowed to add any function definition to the pure virtual function. It is important to know that all the derived classes of a base class with pure virtual methods should have implementation of all pure virtual methods individually.
@@ -198,3 +198,111 @@ A **virtual** method inside an abstract class can be declared by keyword **'pure
 
 ![pvf_new](https://user-images.githubusercontent.com/110398433/191534008-9c6270c5-88ee-4f1e-8ddd-be2978782f74.png)
 
+          Fig-
+
+## Encapsulation
+
+Encapsulation is the technique of hiding data the data within the class and making it available only through the methods. It seals the data and allows only access to trusted users(i.e., by the methods of the class).
+
+          Fig- 
+
+### Local
+
+A member declared as **'local'** is accessible only to the methods of the same class and will not be able to access by child class.
+
+**code snippet**:-
+
+class parent;
+    bit [3:0] a,b;
+    local bit[5:0] c;
+    local int d = 5;
+
+  function int sum(bit[4:0]val1,val2);
+     c = val1 + val2;
+     return c;
+  endfunction:sum
+
+  function void display();
+     $display("sum = %0d",c);
+     $display("d = %0d",d);
+  endfunction:display
+
+ endclass:parent
+
+ class child extends parent;
+
+  function void disp();
+     
+  endfunction
+
+ endclass:child
+
+
+ module encap();
+
+   parent p;
+   child c1;
+   int e;
+
+   initial begin
+     p = new();
+     c1 = new();
+     e = p.sum(1010,0101);
+     p.display();
+     p.c = 5'b10;
+     p.display();
+     c1.disp();
+   end
+
+ endmodule:encap
+
+**Output**:- 
+**code snippet**:-
+```
+ class parent;
+    bit [3:0] a,b;
+    local bit[5:0] c;
+    local int d = 5;
+
+  function int sum(bit[4:0]val1,val2);
+     c = val1 + val2;
+     return c;
+  endfunction:sum
+
+  function void display();
+     $display("sum = %0d",c);
+     $display("d = %0d",d);
+  endfunction:display
+
+ endclass:parent
+
+ class child extends parent;
+
+  function void disp();
+     $display("d = %0d",d);
+  endfunction
+
+ endclass:child
+
+
+ module encap();
+
+   parent p;
+   child c1;
+   int e;
+
+   initial begin
+     p = new();
+     c1 = new();
+     e = p.sum(1010,0101);
+     p.display();
+     p.c = 5'b10;
+     p.display();
+     c1.disp();
+   end
+
+ endmodule:encap
+
+**Output**:-
+
+![local_errors_new](https://user-images.githubusercontent.com/110398433/191583703-07ca7f88-73cc-40e4-bca0-e8b5356ec42d.png)
