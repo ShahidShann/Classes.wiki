@@ -308,10 +308,6 @@ class parent;
 
 **Output**:-
 
-![new_error](https://user-images.githubusercontent.com/110398433/191587676-06bfef71-779f-46f4-93ec-3ac746b55d2e.png)
+![local_errors_new](https://user-images.githubusercontent.com/110398433/191589175-874bb146-68cd-4ab5-8e85-4493c6dfa607.png)
 
-
-
-
-
-
+hixcxkzz
