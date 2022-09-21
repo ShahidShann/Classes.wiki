@@ -306,8 +306,5 @@ class parent;
 
  endmodule:encap
 
-**Output**:-
-
-![local_errors_new](https://user-images.githubusercontent.com/110398433/191589175-874bb146-68cd-4ab5-8e85-4493c6dfa607.png)
-
-hixcxkzz
+**Output**:-  
+![local_errors_new](https://user-images.githubusercontent.com/110398433/191590453-baf1b216-4626-49da-ba43-8665d72b73d9.jpg)
