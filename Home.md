@@ -114,7 +114,7 @@ Polymorphism allows to access the sub-class methods using super-class objects. A
 
 
 
-##Abstract/Virtual class
+## Abstract/Virtual class
 
 Abstract class is a virtual class which cannot be instantiated directly in the program(in other words an object a virtual/abstract class cannot be created). If you try doing so it will throw compile time error. They will be used as a base class to inherit any no of classes. We generally use abstract class to define a prototype in advance, that means an abstract class provides a template for a set of derived classes. So you know you have a basic set of methods/properties that already exist, that makes it simpler for you to focus on the new intent for which you are creating this derived class.
 
@@ -152,3 +152,49 @@ Abstract class is a virtual class which cannot be instantiated directly in the p
 **Output**:-
 
 ![abstract-output new](https://user-images.githubusercontent.com/110398433/191521079-4943574c-7576-445f-b785-e7782ce52b8a.png)
+
+
+### Pure virtual method
+
+A **virtual** method inside an abstract class can be declared by keyword **'pure'** and is called **pure virtual** method. The class will automatically consider it as abstract class if any **pure virtual** method is used. It should be only added in the base class. In the base class we are not allowed to add any function definition to the pure virtual function. It is important to know that all the derived classes of a base class with pure virtual methods should have implementation of all pure virtual methods individually.
+**code snippet**:-
+```
+ virtual class A;
+    int a,b,c;
+    pure virtual function void disp();
+    pure virtual task sum();
+ 
+  endclass:A
+ 
+  class B extends A;
+ 
+    virtual function void disp();
+      a =10;
+      $display("1.Value of a = %0d, b = %0d, c = %0d",a,b,c);
+    endfunction:disp
+ 
+    virtual task sum();
+     c = a+b;
+     $display("2.Value of a = %0d, b = %0d, c = %0d",a,b,c);
+    endtask:sum
+ 
+  endclass:B
+ 
+  module pure_vir_fun_ex();
+ 
+    B b1;
+    initial begin
+      b1 = new;
+      b1.disp();
+      b1.b = 35;
+      b1.sum;
+ 
+    end
+ 
+  endmodule:pure_vir_fun_ex
+```
+ 
+**Output**:-
+
+![pvf_new](https://user-images.githubusercontent.com/110398433/191534008-9c6270c5-88ee-4f1e-8ddd-be2978782f74.png)
+
