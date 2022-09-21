@@ -260,8 +260,6 @@ class parent;
 
 ### Errors expected if we access local variable by child class
 
-![local_errors_new](https://user-images.githubusercontent.com/110398433/191591485-f118b4ab-8a14-4587-918c-96c418d5058e.jpg)
-  
 **code snippet**:-
 ```
  class parent;
@@ -307,6 +305,9 @@ class parent;
    end
 
  endmodule:encap
+
+![local_errors_new](https://user-images.githubusercontent.com/110398433/191591485-f118b4ab-8a14-4587-918c-96c418d5058e.jpg)
+  
 
 
 **Output**:-  
