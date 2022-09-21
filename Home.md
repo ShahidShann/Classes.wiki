@@ -50,6 +50,105 @@ From the above fig-2, we can clearly see that all the instantiation steps are re
 
 **Output**:-
 
+![inh_output_new-Page-3](https://user-images.githubusercontent.com/110398433/191522557-3901a30b-ec83-4259-ad18-e6239d51fb01.jpg)
+
+
 
 ## Polymorphism
-Polymorphism allows to access the sub-class methods using super-class objects. Any subclass object can be assigned to super-class object. In polymorphism,  
+Polymorphism allows to access the sub-class methods using super-class objects. Any subclass object can be assigned to super-class object. In polymorphism, same handle (or) metthods take different forms.
+
+**code snippet**:-
+ ```
+  class parent;
+    int a;
+    int b;
+    virtual function void display();
+       a = 1;
+       b = 2;
+       $display("This is parent class");
+       $display("a = %0d, b= %0d",a,b);
+    endfunction:display
+  endclass:parent
+ 
+  class child1 extends parent;
+    int c,d,e;
+    function void display();
+      a = 3;
+      b = 4;
+      e = a+b;
+      $display("This is child class");
+      $display("a = %0d, b = %0d,e = %0d",a,b,e);
+    endfunction:display
+  endclass:child1
+ 
+  class child2 extends parent;
+    int f;
+    function void display();
+      f= a*b;
+      $display("f = %0d",f);
+      endfunction:display
+  endclass:child2
+ 
+  module poly_ex();
+ 
+    parent p1[1:0];
+    child1 c;
+    child2 c2;
+ 
+    initial begin
+      c = new();
+      p1[0] = c;
+      p1[1] = new();
+ 
+      p1[0].display();
+      p1[1].display();
+ 
+    end
+ 
+  endmodule:poly_ex
+```
+
+**Output**:-
+
+![poly-output new-Page-2](https://user-images.githubusercontent.com/110398433/191521797-4fdb4181-8566-4300-a7ca-34b78b984f7d.jpg)
+
+
+
+##Abstract/Virtual class
+
+Abstract class is a virtual class which cannot be instantiated directly in the program(in other words an object a virtual/abstract class cannot be created). If you try doing so it will throw compile time error. They will be used as a base class to inherit any no of classes. We generally use abstract class to define a prototype in advance, that means an abstract class provides a template for a set of derived classes. So you know you have a basic set of methods/properties that already exist, that makes it simpler for you to focus on the new intent for which you are creating this derived class.
+
+**code snippet**:- 
+```
+  virtual class A;
+     int a = 5;
+     function void disp();
+      $display("1.Value of a = %0d",a);
+    endfunction:disp
+ 
+  endclass:A
+ 
+  class B extends A;
+    int a = 6;
+    function void display();
+      $display("2.Value of a = %0d",a);
+    endfunction:display
+ 
+  endclass:B
+ 
+  module abstract_ex();
+ 
+    B b1;
+    initial begin
+      b1 = new;
+      b1.a = 10;
+      b1.disp();
+      b1.display();
+    end
+ 
+  endmodule:abstract_ex
+```
+
+**Output**:-
+
+![abstract-output new](https://user-images.githubusercontent.com/110398433/191521079-4943574c-7576-445f-b785-e7782ce52b8a.png)
