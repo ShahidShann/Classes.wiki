@@ -49,3 +49,7 @@ From the above fig-2, we can clearly see that all the instantiation steps are re
 ```
 
 **Output**:-
+
+
+## Polymorphism
+Polymorphism allows to access the sub-class methods using super-class objects. Any subclass object can be assigned to super-class object. In polymorphism,  
