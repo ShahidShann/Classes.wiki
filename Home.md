@@ -306,10 +306,7 @@ class parent;
 
  endmodule:encap
 
-![local_errors_new](https://user-images.githubusercontent.com/110398433/191591485-f118b4ab-8a14-4587-918c-96c418d5058e.jpg)
-  
-
-
 **Output**:-  
 
+![local_errors_new drawio](https://user-images.githubusercontent.com/110398433/191592232-6b14be7f-02b7-42e3-b23c-4e777a01aa45.png)
 
