@@ -249,14 +249,17 @@ class parent;
      c1 = new();
      e = p.sum(1010,0101);
      p.display();
-     p.c = 5'b10;
-     p.display();
-     c1.disp();
    end
-
  endmodule:encap
 
-**Output**:- 
+**Output**:-
+
+![local_errors_new-Page-2](https://user-images.githubusercontent.com/110398433/191585918-6a6cf5a9-24c8-4e07-839d-0c8831ae7307.jpg)
+
+          Fig-
+
+### Errors expected if we access local variable by child class
+  
 **code snippet**:-
 ```
  class parent;
@@ -304,5 +307,6 @@ class parent;
  endmodule:encap
 
 **Output**:-
+
 
 ![local_errors_new](https://user-images.githubusercontent.com/110398433/191583703-07ca7f88-73cc-40e4-bca0-e8b5356ec42d.png)
